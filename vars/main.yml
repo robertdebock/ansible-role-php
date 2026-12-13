@@ -8,10 +8,11 @@ _php_packages:
     - "php{{ php_alpine_version }}"
   openSUSE Leap-15:
     - php7
-  # Leap 16 and Tumbleweed ship php8; the php binary is in php8-cli.
+  # Leap 16 and Tumbleweed ship php8; the php binary is in php8-cli and the apache module in apache2-mod_php8.
   Suse:
     - php8
     - php8-cli
+    - apache2-mod_php8
 
 php_packages: "{{ _php_packages[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_php_packages[ansible_facts['os_family']] | default(_php_packages[ansible_facts['distribution']] | default(_php_packages['default']))) }}"
 
