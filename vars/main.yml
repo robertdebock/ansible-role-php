@@ -6,11 +6,15 @@ _php_packages:
     - php
   Alpine:
     - "php{{ php_alpine_version }}"
-  openSUSE Leap:
+  openSUSE Leap-15:
     - php7
+  # Leap 16 and Tumbleweed ship php8; the php binary is in php8-cli.
+  Suse:
+    - php8
+    - php8-cli
 
-php_packages: "{{ _php_packages[ansible_facts['distribution']] | default(_php_packages['default']) }}"
+php_packages: "{{ _php_packages[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_php_packages[ansible_facts['os_family']] | default(_php_packages[ansible_facts['distribution']] | default(_php_packages['default']))) }}"
 
 # TODO: This command returns '/etc/php/7.4/cli/php.ini', instead of apache.
 # php_ini_command: "php -r 'phpinfo();' | grep 'Loaded Configuration File' | awk '{ print $NF }'"
-php_ini_command: "php -r 'phpinfo();' | awk '/Loaded Configuration File/{ print $NF }'"
+php_ini_command: "php -r 'phpinfo();' | sed -n 's/^Loaded Configuration File => //p'"
